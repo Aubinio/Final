@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire</title>
+    <style>
+    .erreur{
+        color: red;
+    }
+        </style>
+</head>
+<body>
+    <h1>Formulaire de Validation</h1>
+    <form action="">
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required placeholder="Entrez votre nom"><br><br>
+        <label for="prenom">Prenom :</label>
+        <input type="text" id="prenom" name="prenom" required placeholder="Entrez votre prenom"><br><br>
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" required placeholder="Entrez votre email"><br><br>
+        <input type="submit" value="Envoyer">
+
+    </form>
+    <div id="resultat"></div>
+    <script>
+        const formulaire= document.getElementById('formulaire');
+        const resultat= document.getElementById('resultat');
+
+     formulaire.addEventListener('submit', (e) => {
+            e.prevenDefault();
+            const nom= document.getElementById('nom').value;
+            const prenom= document.getElementById('prenom').value;
+            const email= document.getElementById('email').value;
+
+            let erreur = '';
+            if (nom === ''){
+                erreur += 'Le nom est requis.<br>';
+            }
+            if (prenom === ''){
+                erreur += 'Le prenom est requis.<br>';
+            }
+            if (email === ''){
+                erreur += 'L\'e nom est requis.<br>';
+            }
+            if (erreur !== ''){
+                resultat.innerHTML = '<div class="erreur">${erreur}</div>';
+            }else {
+                const donnees ={
+                    nom: nom,
+                    prenom: prenom,
+                    email: email
+                };
+                resultat.innerHTML = 'Bonjour${donnees.prenom} ${donnees.nom}, votre email est ${donnees.email}.';
+            }
+      });
+    </script>
+</body>
+</html>

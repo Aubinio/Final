@@ -1,0 +1,12 @@
+h1{
+    color: blue;
+    font-weight: bold;
+    font-style: italic;
+}
+li{
+    font-weight: bold;
+    font-style: italic;
+}
+a {
+    margin-left: 1000px;
+}

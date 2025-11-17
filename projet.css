@@ -1,0 +1,19 @@
+h1{
+    color: blue;
+    text-align: center;
+}
+#div2{
+    margin-left: 400px;
+    margin-bottom: 00px;
+}
+#div3{
+    margin-left: 900px;
+    margin-bottom: 00px;
+}
+a{
+    color: blue;
+}
+div{
+    border: solid;
+    width: 110px;
+}
